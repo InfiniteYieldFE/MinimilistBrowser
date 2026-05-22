@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist Browser</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="browser-container">
+        <div class="browser-header">
+            <div class="nav-buttons">
+                <button id="backBtn" class="nav-btn" title="Back">←</button>
+                <button id="forwardBtn" class="nav-btn" title="Forward">→</button>
+                <button id="refreshBtn" class="nav-btn" title="Refresh">↻</button>
+                <button id="homeBtn" class="nav-btn" title="Home">⌂</button>
+            </div>
+            
+            <div class="address-bar">
+                <input 
+                    type="text" 
+                    id="addressInput" 
+                    class="address-input" 
+                    placeholder="Search or enter URL..."
+                    autocomplete="off"
+                >
+                <button id="goBtn" class="go-btn">Go</button>
+            </div>
+            
+            <div class="toolbar">
+                <button id="settingsBtn" class="tool-btn" title="Settings">⚙</button>
+            </div>
+        </div>
+
+        <div class="browser-content">
+            <div id="browserFrame" class="browser-frame">
+                <div class="welcome-page">
+                    <h1>Minimalist Browser</h1>
+                    <p>Powered by Brave Search</p>
+                    <div class="search-box">
+                        <input 
+                            type="text" 
+                            id="homeSearch" 
+                            placeholder="Search the web..."
+                            autocomplete="off"
+                        >
+                        <button id="homeSearchBtn">Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="browser-footer">
+            <span id="statusText">Ready</span>
+        </div>
+    </div>
+
+    <div id="settingsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="darkMode" checked>
+                        Dark Mode
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="blockTracking" checked>
+                        Private Search (Brave)
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label>
+                        Backend Server
+                        <input type="text" id="serverUrl" placeholder="http://localhost:3000" style="margin-left: 10px; flex: 1; padding: 6px;">
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <button id="clearHistory" class="danger-btn">Clear History</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
